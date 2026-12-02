@@ -1,0 +1,116 @@
+{
+  "name": "water-buddy",
+  "version": "0.2.0",
+  "description": "水滴伴 WaterBuddy — 跨平台（Windows / macOS / Ubuntu）定时喝水提醒与可爱桌面宠物",
+  "homepage": "https://github.com/legnAray/water-buddy",
+  "author": "legnAray <legnaray@163.com>",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:pet": "electron . --pet",
+    "start:rachel": "electron . --pet --theme blue-rachel",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir",
+    "build:linux": "electron-builder --linux deb AppImage",
+    "build:deb": "electron-builder --linux deb",
+    "build:appimage": "electron-builder --linux AppImage",
+    "build:win": "electron-builder --win nsis portable",
+    "build:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.legnaray.waterbuddy",
+    "productName": "WaterBuddy",
+    "copyright": "Copyright © 2026 legnAray",
+    "publish": null,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main/main.js"
+    },
+    "win": {
+      "icon": "assets/icons/water-buddy.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "WaterBuddy-${version}-win-${arch}-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "水滴伴 WaterBuddy"
+    },
+    "portable": {
+      "artifactName": "WaterBuddy-${version}-win-${arch}-Portable.${ext}"
+    },
+    "mac": {
+      "icon": "assets/icons/water-buddy.png",
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WaterBuddy-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "assets/icons/water-buddy.png",
+      "category": "Utility",
+      "maintainer": "legnAray <legnaray@163.com>",
+      "desktop": {
+        "entry": {
+          "Name": "WaterBuddy",
+          "Name[zh_CN]": "水滴伴",
+          "GenericName": "Hydration Reminder",
+          "GenericName[zh_CN]": "喝水提醒与桌面宠物",
+          "Comment": "Gentle hydration reminder with cute desktop pets",
+          "Comment[zh_CN]": "定时在系统通知栏提醒喝水，并配有可爱桌面宠物",
+          "StartupWMClass": "water-buddy"
+        }
+      },
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WaterBuddy-${version}-linux-${arch}.${ext}"
+    }
+  }
+}

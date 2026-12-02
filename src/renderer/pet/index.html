@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>水滴伴桌宠</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="stage" class="stage mood-idle theme-blue-rachel">
+    <!-- Speech Bubble -->
+    <div id="speechBubble" class="speech-bubble hidden">
+      <span id="speechText"></span>
+    </div>
+
+    <!-- Pet Visual Container -->
+    <div id="petBody" class="pet-body">
+      <!-- Sparkles (visible in happy & reminding moods) -->
+      <div class="fx-sparkles" aria-hidden="true">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✦</span>
+      </div>
+
+      <!-- Sleepy zZz (visible in sleeping mood) -->
+      <div class="fx-zzz" aria-hidden="true">
+        <span class="zzz z1">z</span>
+        <span class="zzz z2">Z</span>
+      </div>
+
+      <!-- Sprite character image -->
+      <img id="spriteImg" class="sprite-img" alt="Desktop Pet" draggable="false" />
+
+      <!-- Inline Vector Water-Drop Mascot (for water-drop theme) -->
+      <svg id="waterDropSvg" class="drop-svg hidden" viewBox="0 0 128 128" aria-label="软萌水滴">
+        <defs>
+          <radialGradient id="petDropGrad" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#D7F9FF" />
+            <stop offset="45%" stop-color="#5CD3FF" />
+            <stop offset="100%" stop-color="#2296E6" />
+          </radialGradient>
+        </defs>
+        <path
+          d="M64 12 C64 12 22 57 22 82 C22 104 40.8 118 64 118 C87.2 118 106 104 106 82 C106 57 64 12 64 12 Z"
+          fill="url(#petDropGrad)"
+          stroke="#1674B8"
+          stroke-width="3.6"
+          stroke-linejoin="round"
+        />
+        <ellipse cx="45" cy="56" rx="8.5" ry="15" transform="rotate(-24 45 56)" fill="#FFFFFF" fill-opacity="0.72" />
+        <circle cx="38" cy="73" r="3.4" fill="#FFFFFF" fill-opacity="0.72" />
+        <ellipse cx="36.5" cy="88" rx="6.2" ry="3.6" fill="#FF8FA3" fill-opacity="0.72" />
+        <ellipse cx="91.5" cy="88" rx="6.2" ry="3.6" fill="#FF8FA3" fill-opacity="0.72" />
+
+        <!-- Face layer swapped dynamically by mood -->
+        <g class="face face-idle">
+          <g class="blink-eyes">
+            <circle cx="48" cy="79" r="5.2" fill="#143554" />
+            <circle cx="80" cy="79" r="5.2" fill="#143554" />
+            <circle cx="49.8" cy="77.2" r="2.0" fill="#FFFFFF" />
+            <circle cx="81.8" cy="77.2" r="2.0" fill="#FFFFFF" />
+          </g>
+          <path d="M56 87 Q64 94 72 87" fill="none" stroke="#143554" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+
+        <g class="face face-happy">
+          <path d="M41 81 Q48 73 55 81" fill="none" stroke="#143554" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M73 81 Q80 73 87 81" fill="none" stroke="#143554" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M54 86 Q64 97 74 86" fill="none" stroke="#143554" stroke-width="3.4" stroke-linecap="round" />
+        </g>
+
+        <g class="face face-reminding">
+          <circle cx="48" cy="79" r="5.4" fill="#143554" />
+          <circle cx="80" cy="79" r="5.4" fill="#143554" />
+          <circle cx="49.8" cy="77.2" r="2.1" fill="#FFFFFF" />
+          <circle cx="81.8" cy="77.2" r="2.1" fill="#FFFFFF" />
+          <path d="M55 85 Q64 98 73 85 Z" fill="#F2738B" stroke="#143554" stroke-width="2.4" stroke-linejoin="round" />
+        </g>
+
+        <g class="face face-thirsty">
+          <circle cx="48" cy="79" r="5.0" fill="#143554" />
+          <circle cx="80" cy="79" r="5.0" fill="#143554" />
+          <circle cx="49.8" cy="77.5" r="1.8" fill="#FFFFFF" />
+          <circle cx="81.8" cy="77.5" r="1.8" fill="#FFFFFF" />
+          <circle cx="64" cy="90" r="3.6" fill="none" stroke="#143554" stroke-width="2.8" />
+        </g>
+
+        <g class="face face-sleeping">
+          <path d="M41 80 Q48 86 55 80" fill="none" stroke="#143554" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M73 80 Q80 86 87 80" fill="none" stroke="#143554" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="64" cy="90" r="2.5" fill="#143554" />
+        </g>
+      </svg>
+
+      <!-- Soft ground shadow -->
+      <div class="ground-shadow"></div>
+    </div>
+  </div>
+
+  <script src="./pet.js"></script>
+</body>
+</html>

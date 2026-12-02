@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="dropGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#D7F9FF"/>
+      <stop offset="45%" stop-color="#5CD3FF"/>
+      <stop offset="100%" stop-color="#2296E6"/>
+    </radialGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ground shadow (no feDropShadow so librsvg always renders body!) -->
+  <ellipse cx="64" cy="118" rx="34" ry="7" fill="#186094" fill-opacity="0.22"/>
+
+  <!-- Cute water drop body -->
+  <path
+    d="M64 10 C64 10 22 56 22 81 C22 103 40.8 117 64 117 C87.2 117 106 103 106 81 C106 56 64 10 64 10 Z"
+    fill="url(#dropGrad)"
+    stroke="#1674B8"
+    stroke-width="3.8"
+    stroke-linejoin="round"
+  />
+
+  <!-- Glossy highlight -->
+  <ellipse cx="45" cy="55" rx="8.5" ry="15" transform="rotate(-24 45 55)" fill="url(#shineGrad)"/>
+  <circle cx="38" cy="72" r="3.4" fill="#FFFFFF" fill-opacity="0.78"/>
+
+  <!-- Cute eyes -->
+  <circle cx="48" cy="79" r="5.3" fill="#143554"/>
+  <circle cx="80" cy="79" r="5.3" fill="#143554"/>
+  <circle cx="49.8" cy="77.2" r="2.0" fill="#FFFFFF"/>
+  <circle cx="81.8" cy="77.2" r="2.0" fill="#FFFFFF"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="36.5" cy="87" rx="6.2" ry="3.6" fill="#FF8FA3" fill-opacity="0.72"/>
+  <ellipse cx="91.5" cy="87" rx="6.2" ry="3.6" fill="#FF8FA3" fill-opacity="0.72"/>
+
+  <!-- Happy little smile -->
+  <path d="M56 86 Q64 94 72 86" fill="none" stroke="#143554" stroke-width="3.3" stroke-linecap="round"/>
+
+  <!-- Tiny sparkle -->
+  <path d="M97 22 L99.8 29.2 L107 32 L99.8 34.8 L97 42 L94.2 34.8 L87 32 L94.2 29.2 Z" fill="#9CEEFF" fill-opacity="0.95"/>
+</svg>

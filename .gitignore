@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Electron build outputs
+dist/
+release/
+out/
+
+# Logs & caches
+*.log
+npm-debug.log*
+.npm/
+.cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
