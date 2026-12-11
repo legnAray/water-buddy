@@ -95,8 +95,9 @@ describe("Config, HydrationTracker, and Themes", () => {
 
     assert.equal(nextPetTheme("water-drop"), "anime-girl");
     assert.equal(nextPetTheme("anime-girl"), "blue-rachel");
-    assert.equal(nextPetTheme("blue-rachel"), "water-drop");
-    assert.equal(PET_THEMES_ORDER.length, 3);
+    assert.equal(nextPetTheme("blue-rachel"), "silver-star");
+    assert.equal(nextPetTheme("silver-star"), "water-drop");
+    assert.equal(PET_THEMES_ORDER.length, 4);
 
     for (const theme of PET_THEMES) {
       if (theme.kind !== "sprite") continue;

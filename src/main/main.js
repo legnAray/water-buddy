@@ -521,6 +521,7 @@ app.whenReady().then(() => {
         setPetTheme("anime-girl", { autoShow: true });
         setPetTheme("water-drop", { autoShow: true });
         setPetTheme("blue-rachel", { autoShow: true });
+        setPetTheme("silver-star", { autoShow: true });
         logDrink();
         undoDrink();
         console.log("ELECTRON_SELF_TEST_OK");

@@ -3,6 +3,7 @@
 const PET_THEME_WATER_DROP = "water-drop";
 const PET_THEME_ANIME_GIRL = "anime-girl";
 const PET_THEME_BLUE_RACHEL = "blue-rachel";
+const PET_THEME_SILVER_STAR = "silver-star";
 
 const PET_THEMES = [
   {
@@ -53,6 +54,22 @@ const PET_THEMES = [
       snooze: (mins) => `……好，${mins}分钟后再叫你。`,
     },
   },
+  {
+    id: PET_THEME_SILVER_STAR,
+    name: "银发星姬",
+    badge: "💎",
+    label: "💎 银发星姬",
+    description: "银白长发绯红眼眸的未来风少女，甜美元气陪伴补水",
+    kind: "sprite",
+    windowWidth: 250,
+    windowHeight: 260,
+    dialogues: {
+      greeting: "耶~ 我是银发星姬，记得按时补水哦 ✌️",
+      reminding: "💧 补水充能时间到！来喝一口吧~",
+      drink: (ml) => `能量补充 +${ml}ml！超棒的 ✨`,
+      snooze: (mins) => `收到~ ${mins}分钟后再提醒你 💎`,
+    },
+  },
 ];
 
 const PET_THEME_MAP = Object.fromEntries(PET_THEMES.map((t) => [t.id, t]));
@@ -73,6 +90,7 @@ module.exports = {
   PET_THEME_WATER_DROP,
   PET_THEME_ANIME_GIRL,
   PET_THEME_BLUE_RACHEL,
+  PET_THEME_SILVER_STAR,
   PET_THEMES,
   PET_THEMES_ORDER,
   VALID_PET_THEMES,

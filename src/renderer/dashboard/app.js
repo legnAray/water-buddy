@@ -2,11 +2,12 @@
 
 const $ = (id) => document.getElementById(id);
 
-const THEME_PREVIEW_IMG = {
-  "water-drop": "../../../assets/icons/water-buddy.png",
-  "anime-girl": "../../../assets/pets/anime-girl/idle.png",
-  "blue-rachel": "../../../assets/pets/blue-rachel/idle.png",
-};
+function getThemePreviewImg(themeId) {
+  if (themeId === "water-drop") {
+    return "../../../assets/icons/water-buddy.png";
+  }
+  return `../../../assets/pets/${themeId}/idle.png`;
+}
 
 const PLATFORM_LABEL = {
   win32: "Windows 版",
@@ -107,7 +108,7 @@ function renderGallery(themes, activeThemeId) {
     card.className = `pet-card ${t.id === activeThemeId ? "selected" : ""}`;
     card.title = t.description;
     card.innerHTML = `
-      <img src="${THEME_PREVIEW_IMG[t.id] || THEME_PREVIEW_IMG["water-drop"]}" alt="${t.name}" />
+      <img src="${getThemePreviewImg(t.id)}" alt="${t.name}" />
       <span class="pet-card-name">${t.badge} ${t.name}</span>
     `;
     card.addEventListener("click", async () => {
@@ -123,7 +124,7 @@ function renderState(state, { updateForm = false } = {}) {
   currentState = state;
   const { config, snapshot, hydration, themes, platform, version } = state;
 
-  $("heroAvatar").src = THEME_PREVIEW_IMG[config.petTheme] || THEME_PREVIEW_IMG["water-drop"];
+  $("heroAvatar").src = getThemePreviewImg(config.petTheme);
   $("platformBadge").textContent = `${PLATFORM_LABEL[platform] || "桌面版"} v${version}`;
 
   $("btnDrink").textContent = `💧 喝了一杯 (+${hydration.cupMl}ml)`;
